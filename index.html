@@ -109,7 +109,7 @@ footer.wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
 img[alt]{transition:opacity .6s}.strip img:not(.in),.shots img:not(.in){opacity:0}
 .recs details{border-top:1px solid var(--line)}.recs details:last-child{border-bottom:1px solid var(--line)}.recs summary{display:grid;grid-template-columns:1fr;gap:2px;padding:12px 30px 12px 0;cursor:pointer;list-style:none;position:relative;font-weight:600;line-height:1.35}.recs summary::-webkit-details-marker{display:none}.recs summary::after{content:"";position:absolute;right:6px;top:22px;width:9px;height:9px;border:solid var(--soft);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .3s}.recs [open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}.recs time{font-weight:400;color:var(--soft);font-size:16px}.recs details p{margin-bottom:8px}.ref{font-size:16px;color:var(--soft);overflow-wrap:anywhere}.recs a{display:inline-block;margin-bottom:16px}
 .tell p{margin-bottom:14px;color:var(--soft)}
-@media(max-width:860px){#sheet{left:0;width:auto;top:auto;height:58dvh;border-radius:24px 24px 0 0;transform:translateY(105%);padding:0 20px calc(110px + env(safe-area-inset-bottom));z-index:18}body:not(.dark) #sheet{height:86dvh}.who{margin:0 -20px 20px;padding:18px 20px;grid-template-columns:auto 1fr;align-items:center;gap:16px}.who canvas{width:92px;height:92px}.who h2{font-size:27px}.who .rel{padding-right:52px}.strip{margin:0 -20px;padding:0 20px 8px}.who em{margin-left:0;white-space:nowrap}}
+@media(max-width:860px){#sheet{left:0;width:auto;top:auto;height:58dvh;border-radius:24px 24px 0 0;transform:translateY(105%);padding:0 20px calc(110px + env(safe-area-inset-bottom));z-index:18}body:not(.dark) #sheet{height:86dvh}.who{margin:0 -20px 20px;padding:18px 20px;grid-template-columns:auto 1fr;align-items:center;gap:16px}.who canvas{width:92px;height:92px}.who h2{font-size:27px}.who .rel,.who h2{padding-right:52px}.strip{margin:0 -20px;padding:0 20px 8px}.who em{margin-left:0;white-space:nowrap}}
 
 /* Tour */
 #tour{position:fixed;z-index:31;right:28px;top:50%;width:400px;background:var(--page);border-radius:22px;padding:22px;transform:translate(120%,-50%);visibility:hidden;transition:transform .7s var(--out),visibility 0s .7s;box-shadow:0 24px 70px #0008}
@@ -184,7 +184,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock.</noscript>
-<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["21c455d8ae2e9e15.bin","b4cb8c91858bdb08.bin","c2986a3588ca9fcc.bin","fac7c60c5871871f.bin","b7fa24d7cf84d4a2.bin","5b9597d302f8c900.bin","6f9ca86f94425033.bin","fc4f8789d0def3ea.bin","03c6b6b233c9f94a.bin","d7dac6a5ae355d31.bin","542b9d697d473c27.bin","5be0a554799d7e51.bin"]};</script>
+<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["bd4229547e69d530.bin","645fba62da270c15.bin","88af837737e27a83.bin","a872807806facd98.bin","2854452645758136.bin","5480bc072a4d25c0.bin","76bde7655396a280.bin","fcbcbfe214127588.bin","8a805f979a1c4d60.bin","ef75b0a46a8b9e11.bin","4c8d7e5a069943eb.bin","fed932da0eda7c22.bin"]};</script>
 <script>'use strict'
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -281,11 +281,22 @@ const kids = id => D.people.filter(p => p.parents.includes(id)).sort((a, b) => (
 const partners = id => D.couples.filter(c => c.a === id || c.b === id).map(c => ({ ...c, id: c.a === id ? c.b : c.a }))
 const first = p => p.name.replace(/ “.*”/, '').split(' ')[0]
 const life = p => { const b = p.birth.replace(/^\d+ \w+ /, ''), d = yr(p.death); return b && d ? `${b}–${d}` : d ? `died ${/^before/i.test(p.death) ? 'before ' : ''}${d}` : b ? `born ${b.replace('c. ', 'about ')}` : '' }
+// Where a date falls in the year, so someone who died before their birthday isn't shown a year too old.
+// A month, or a quarter such as Jan–Mar, counts from its first day, or as its last day with end
+const dayOf = (s, end) => { const m = String(s || '').match(/^(?:(\d{1,2}) )?([A-Z][a-z]{2})[a-z]*(?:[–-]([A-Z][a-z]{2})[a-z]*)? \d{4}$/), i = m ? 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(end && m[3] || m[2]) : -1; return i < 0 ? 0 : i / 3 * 32 + +(m[1] || (end ? 31 : 1)) }
+// 1 if they died before that year's birthday. Most deaths here are only a year, so the rest comes from the person's own records. A baptism is taken as a month after the birth
+function early(p) {
+  const soonest = (y, words, day) => Math.min(...p.records.filter(r => yr(r.date) === y && words.test(r.title)).map(day).filter(d => d > 0))   // Infinity when no record says
+  const born = dayOf(p.birth) || soonest(p.b, /\b(born|birth|baptis\w*)\b/i, r => dayOf(r.date) - (/baptis/i.test(r.title) ? 32 : 0))
+  const died = dayOf(p.death, true) || soonest(p.d, /\b(dies|died|death|buried|burial|grave)\b/i, r => r.people[0] === p.id && dayOf(r.date, true))   // the person who died is always named first
+  return p.d > p.b && born < Infinity && died < born ? 1 : 0
+}
 function setup() {
   P = Object.fromEntries(D.people.map(p => [p.id, p]))
   for (const p of D.people) {
     p.b = yr(p.birth); p.d = yr(p.death)
     p.records = D.records.filter(r => r.people.includes(p.id)).sort((a, b) => (yr(a.date) || 9999) - (yr(b.date) || 9999))
+    p.early = early(p)
     const seen = p.records.filter(r => !/photo|map/i.test(r.type)).map(r => yr(r.date)).filter(Boolean)
     p.last = p.d || (p.gone ? Math.max(p.b, ...seen) : NOW)
   }
@@ -388,13 +399,17 @@ const Loom = (() => {
 /* ── The big tree, drawn on canvas so it stays smooth on a phone ── */
 const Tree = (() => {
   let cv, g, w = 0, h = 0, dpr = 1, cam = { x: 0, y: 0, k: .3 }, raf = 0, dirty = true, alive = false
-  let edges = [], bars = [], grown = 0, rows = 1, t0 = 0, sel = null, path = [], lit = null, flight = null, vel = null, beadT = 0
+  let edges = [], bars = [], halves = [], mid0 = 0, grown = 0, rows = 1, t0 = 0, sel = null, path = [], lit = null, flight = null, vel = null, beadT = 0
   const R = 38, pos = id => D.pos[id]
+  // dates under a square: years only and as short as possible, so that couples standing side by side don't run together
+  const when = p => life(p).replace(/(\d{1,2} )?(January|February|March|April|May|June|July|August|September|October|November|December) (?=\d{4})/g, '').replace(/^born about /, 'about ').replace(/^probably (?=\d{4}–)/, 'c. ')
   const bez = (a, b, off, end) => { const x0 = a[0] + off * .4, y0 = a[1] + R, x1 = b[0] + end, y1 = b[1] - R, dy = (y1 - y0) * .55, pts = []
     for (let i = 0; i <= 72; i++) { const t = i / 72, u = 1 - t; pts.push([u * u * u * x0 + 3 * u * u * t * x0 + 3 * u * t * t * x1 + t * t * t * x1, u * u * u * y0 + 3 * u * u * t * (y0 + dy) + 3 * u * t * t * (y1 - dy) + t * t * t * y1]) } return pts }
   const len = p => { let l = 0; for (let i = 1; i < p.length; i++) l += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return l }
   function build() { rows = 1 + Math.max(...D.people.map(p => pos(p.id)[2])) // the last row must finish growing, or its names never show
     edges = D.people.flatMap(p => p.parents.map((q, i) => { const pts = bez(pos(q), pos(p.id), 0, p.parents.length > 1 ? (pos(q)[0] <= pos(p.parents[1 - i])[0] ? -5 : 5) : 0); return { a: q, b: p.id, pts, len: len(pts), sure: linkSure(p.id, q), col: WOOLS[P[q].thread][1], gen: pos(p.id)[2] } }))
+    const duo = P[D.root].parents.map(i => P[i]); mid0 = duo.reduce((s, p) => s + pos(p.id)[0], 0) / duo.length // the two sides of the family meet halfway between the root's parents
+    halves = duo.map(p => { const s = Math.sign(pos(p.id)[0] - mid0), v = D.people.map(q => pos(q.id)).filter(q => q[2] > 1 && Math.sign(q[0] - mid0) === s).map(q => q[0]); return { name: p.name.split(' ')[0] + '’s side', s, x: (Math.min(...v) + Math.max(...v)) / 2 } })
     bars = D.couples.map(c => ({ ...c, l: pos(c.a)[0] < pos(c.b)[0] ? c.a : c.b, r: pos(c.a)[0] < pos(c.b)[0] ? c.b : c.a }))
   }
   function mount(el) {
@@ -461,7 +476,7 @@ const Tree = (() => {
   function fly(to, ms = 1300, arc = 0) { if (calm.matches || !ms) { cam = { ...to }; flight = null; go(); return }
     const d = Math.hypot(to.x - cam.x, to.y - cam.y) * Math.min(to.k, cam.k); flight = { from: { ...cam }, to, t0: performance.now(), ms: ms + Math.min(d, 1500) * (arc ? .5 : 0), dip: arc ? Math.min(.55, d / 4200) : 0 }; go() }
   const focus = (id, k = innerWidth < 860 ? .92 : 1.1, ms = 1200) => { const [x, y] = pos(id), i = inset(); fly({ x: x + i.x / k, y: y + i.y / k, k }, ms, 1) }
-  const fit = (ids = D.people.map(p => p.id), ms = 1300, max = 1) => { const v = ids.map(pos), x0 = Math.min(...v.map(p => p[0])) - 100, x1 = Math.max(...v.map(p => p[0])) + 100, y0 = Math.min(...v.map(p => p[1])) - 80, y1 = Math.max(...v.map(p => p[1])) + 130; const i = inset(); const k = clamp(Math.min((w - i.x * 2) / (x1 - x0), (h - 170 - i.y * 2) / (y1 - y0)), .034, max); fly({ x: (x0 + x1) / 2 + i.x / k, y: (y0 + y1) / 2 + (i.y - 26) / k, k }, ms) } // sits a little low, clear of the menu bar
+  const fit = (ids = D.people.map(p => p.id), ms = 1300, max = 1) => { const all = ids.length === D.people.length ? 44 : 0, v = ids.map(pos), x0 = Math.min(...v.map(p => p[0])) - 100, x1 = Math.max(...v.map(p => p[0])) + 100, y0 = Math.min(...v.map(p => p[1])) - 80, y1 = Math.max(...v.map(p => p[1])) + 130; const i = inset(); const k = clamp(Math.min((w - i.x * 2) / (x1 - x0), (h - 170 - all - i.y * 2) / (y1 - y0)), .034, max); fly({ x: (x0 + x1) / 2 + i.x / k, y: (y0 + y1) / 2 + (i.y - 26 - all / 2) / k, k }, ms) } // sits a little low, clear of the menu bar
   function hit([mx, my]) { const x = cam.x + (mx - w / 2) / cam.k, y = cam.y + (my - h / 2) / cam.k, r = Math.max(R + 10, 17 / cam.k); let best, bd = 1e9; for (const p of D.people) { const q = pos(p.id), dx = Math.abs(q[0] - x), dy = q[1] - y; if (dx < Math.max(r, 60) && dy < r && dy > -Math.max(r, 92)) { const d = dx + Math.abs(dy); if (d < bd) { bd = d; best = p.id } } } return best }
   function choose(id, p) { sel = id; path = p || (id ? rel(id).path : []); lit = null; if (id) { lit = new Set(path); (function up(i) { lit.add(i); P[i].parents.forEach(up) })(id);; for (const c of [...partners(id).map(x => x.id), ...kids(id).map(x => x.id)]) lit.add(c) } beadT = performance.now(); go() }
   const go = () => { dirty = true; if (!raf && alive) raf = requestAnimationFrame(frame) }
@@ -482,6 +497,8 @@ const Tree = (() => {
     const k = cam.k, X0 = cam.x - w / 2 / k - 120, X1 = cam.x + w / 2 / k + 120, Y0 = cam.y - h / 2 / k - 130, Y1 = cam.y + h / 2 / k + 80
     g.setTransform(dpr * k, 0, 0, dpr * k, dpr * (w / 2 - cam.x * k), dpr * (h / 2 - cam.y * k))
     g.lineCap = 'round'; g.lineJoin = 'round'
+    const seam = g.createLinearGradient(mid0 - 420, 0, mid0 + 420, 0); seam.addColorStop(0, 'rgba(70,96,190,.13)'); seam.addColorStop(.46, 'rgba(70,96,190,0)'); seam.addColorStop(.54, 'rgba(170,70,120,0)'); seam.addColorStop(1, 'rgba(170,70,120,.13)')
+    g.fillStyle = seam; g.fillRect(X0, Y0, X1 - X0, Y1 - Y0)
     const base = Math.max(3.4, 1.5 / k), show = gen => clamp(grown * rows - gen, 0, 1), inPath = (a, b) => { for (let i = 1; i < path.length; i++) if (path[i] === a && path[i - 1] === b || path[i] === b && path[i - 1] === a) return true }
     const drawE = (e, on) => { const t = show(e.gen); if (!t) return; const xs = e.pts, l = Math.min(xs[0][0], xs[72][0]), r = Math.max(xs[0][0], xs[72][0]); if (r < X0 || l > X1 || xs[72][1] < Y0 || xs[0][1] > Y1) return
       g.strokeStyle = e.col; g.globalAlpha = on ? 1 : lit ? lit.has(e.a) && lit.has(e.b) ? .75 : .13 : e.sure === 'possible' ? .8 : .72; g.lineWidth = base * (on ? 1.9 : e.sure === 'known' ? 1.1 : .9)
@@ -503,16 +520,24 @@ const Tree = (() => {
       if (p.id === sel || p.id === ME && !sel) { g.fillStyle = p.id === sel ? '#fff' : '#ffc04a'; g.beginPath(); g.roundRect(x - s / 2 - 5, y - s / 2 - 5, s + 10, s + 10, s * .22); g.fill() }
       g.drawImage(square(p.id), x - s / 2, y - s / 2, s, s)
       if (p.maybe) { const o = base * 1.6; g.save(); g.strokeStyle = '#ffd38a'; g.lineWidth = Math.max(1.2, base * .9); g.setLineDash([base * 2.6, base * 2.2]); g.beginPath(); g.roundRect(x - s / 2 - o, y - s / 2 - o, s + o * 2, s + o * 2, s * .2); g.stroke(); g.restore() }
-      if (labels && t > .9) { g.globalAlpha = (dim ? .25 : 1) * clamp((k - .44) * 30, 0, 1); const f = clamp(12.5 / k, 14.5, 22); g.font = `600 ${f}px "Bricolage Grotesque",sans-serif`
+      if (labels && t > .9) { g.globalAlpha = (dim ? .25 : 1) * clamp((k - .44) * 30, 0, 1); const f = clamp(12.5 / k, 14.5, 22); const big = `600 ${f}px "Bricolage Grotesque",sans-serif`, small = `400 ${f * .84}px "Atkinson Hyperlegible Next",sans-serif`
         const n = p.name.replace(/.*“(.*)”/, '$1'), cut = n.lastIndexOf(' '), a = cut > 0 ? n.slice(0, cut) : n, b = cut > 0 ? n.slice(cut + 1) : '', yy = y + R + 9 + (p.id === sel ? 11 : p.id === ME ? 5 : 0)
-        const tw = Math.min(112, Math.max(g.measureText(a).width, g.measureText(b).width)); g.fillStyle = NIGHT; g.globalAlpha *= .86; g.beginPath(); g.roundRect(x - tw / 2 - 5, yy - 3, tw + 10, f * (life(p) && k > .5 ? 3.3 : 2.3), 6); g.fill(); g.globalAlpha /= .86
+        const lf = k > .5 ? when(p) : ''; g.font = small; const lw = lf ? g.measureText(lf).width : 0; g.font = big
+        const tw = Math.min(112, 10 + Math.max(lw, g.measureText(a).width, g.measureText(b).width)); g.fillStyle = NIGHT; g.globalAlpha *= .86; g.beginPath(); g.roundRect(x - tw / 2, yy - 3, tw, f * (lf ? 3.3 : 2.3), 6); g.fill(); g.globalAlpha /= .86
         g.lineWidth = f * .32; g.strokeStyle = NIGHT; g.lineJoin = 'round'; g.fillStyle = '#fff'
-        for (const [s, dy] of [[a, 0], [b, f * 1.04]]) if (s) { g.strokeText(s, x, yy + dy, 112); g.fillText(s, x, yy + dy, 112) }
-        const lf = life(p); if (k > .5 && lf) { g.font = `400 ${f * .84}px "Atkinson Hyperlegible Next",sans-serif`; g.fillStyle = '#b9bfe6'; g.strokeText(lf, x, yy + f * 2.2); g.fillText(lf, x, yy + f * 2.2) } }
+        for (const [s, dy] of [[a, 0], [b, f * 1.04]]) if (s) { g.strokeText(s, x, yy + dy, 106); g.fillText(s, x, yy + dy, 106) }
+        if (lf) { g.font = small; g.fillStyle = '#b9bfe6'; g.strokeText(lf, x, yy + f * 2.2, 106); g.fillText(lf, x, yy + f * 2.2, 106) } }
       g.globalAlpha = 1 }
     const far = clamp((.46 - k) * 9, 0, 1) * clamp(grown * 3 - 2, 0, 1) // from a distance, name the threads instead of the people
     if (far && !lit) { g.globalAlpha = far; g.textBaseline = 'bottom'; const f = (w < 600 ? (k < .05 ? 12 : 14) : 17) / k; g.font = `700 ${f}px "Bricolage Grotesque",sans-serif`; g.lineWidth = f * .4; g.strokeStyle = NIGHT
-      for (const t of D.threads) { const v = t.people.map(pos), y = Math.min(...v.map(p => p[1])), row = v.filter(p => p[1] === y), mid = row.reduce((s, p) => s + p[0], 0) / row.length, half = g.measureText(t.name).width / 2 + 8 / k, x = Math.abs(mid - cam.x) < w / 2 / k ? clamp(mid, cam.x - w / 2 / k + half, cam.x + w / 2 / k - half) : mid; g.fillStyle = WOOLS[t.id][1]; g.strokeText(t.name, x, y - R - 10 / k); g.fillText(t.name, x, y - R - 10 / k) } g.globalAlpha = 1 }
+      const used = [], put = (text, mx, y) => { const half = g.measureText(text).width / 2 + 8 / k, x = Math.abs(mx - cam.x) < w / 2 / k ? clamp(mx, cam.x - w / 2 / k + half, cam.x + w / 2 / k - half) : mx
+        while (used.some(u => Math.abs(u[0] - x) < u[2] + half - 8 / k && Math.abs(u[1] - y) < f)) y -= f * .3   // never on top of another name
+        used.push([x, y, half]); g.strokeText(text, x, y); g.fillText(text, x, y) }
+      const tops = D.threads.map(t => { const v = t.people.map(pos), y = Math.min(...v.map(p => p[1])), row = v.filter(p => p[1] === y); return { t, y, mid: row.reduce((s, p) => s + p[0], 0) / row.length } }).sort((a, b) => b.y - a.y)
+      for (const { t, y, mid } of tops) { g.fillStyle = WOOLS[t.id][1]; put(t.name, mid, y - R - 10 / k) }
+      const sky = Math.min(...tops.map(t => t.y)) - R - 10 / k - f * 1.9; g.font = `800 ${f * 1.35}px "Bricolage Grotesque",sans-serif`; g.fillStyle = '#fff'
+      for (const s of halves) put(s.name, s.x, sky)
+      g.globalAlpha = 1 }
   }
   return { mount, focus, fit, choose, zoomTo, regrow() { grown = calm.matches ? 1 : 0; t0 = 0; go() }, finish() { grown = 1 }, stop() { alive = false; cancelAnimationFrame(raf); raf = 0 }, size, go, get cam() { return cam }, start(c) { cam = c } }
 })()
@@ -539,11 +564,15 @@ function frame() {
     <dialog id="dlg"></dialog><p id="toast" role="status"></p>`
 }
 function route(push = true) {
-  const [v, id] = location.hash.slice(1).replace(/^news\b/, 'solve').split('/')   // the page used to be called What’s new
-  const nv = VIEWS[v] ? v : 'home'
-  const swap = () => { if (nv !== view) { leave && leave(); leave = null; endTour(false); view = nv; document.body.dataset.view = nv; $$('#bar [data-go]').forEach(b => b.closest('nav') && (b.dataset.go === nv ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); $('#view').innerHTML = ''; PAGES[nv]($('#view')); if (nv !== 'tree') scrollTo(0, 0) } }
-  const then = () => { P[id] ? showPerson(id) : hidePerson() }
-  if (nv !== view && view && document.startViewTransition && !calm.matches) { document.startViewTransition(() => { hidePerson(); swap() }).finished.finally(() => P[id] && then()) } else { swap(); then() }
+  // read the address each time it is needed: with quick taps, an earlier switch can run after a later one
+  const want = () => { const [v, id] = location.hash.slice(1).replace(/^news\b/, 'solve').split('/'); return [VIEWS[v] ? v : 'home', id] }   // the page used to be called What’s new
+  const swap = () => { const [nv] = want(); if (nv !== view) { leave && leave(); leave = null; endTour(false); view = nv; document.body.dataset.view = nv; $$('#bar [data-go]').forEach(b => b.closest('nav') && (b.dataset.go === nv ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); $('#view').innerHTML = ''; PAGES[nv]($('#view')); if (nv !== 'tree') scrollTo(0, 0) } }
+  const then = () => { const [, id] = want(); P[id] ? showPerson(id) : hidePerson() }
+  if (want()[0] !== view && view && document.startViewTransition && !calm.matches) {
+    const vt = document.startViewTransition(() => { hidePerson(); swap() })
+    vt.ready.catch(() => {})                // tapping again before it ends skips the animation, which is fine
+    vt.finished.finally(() => { const [, id] = want(); if (P[id] && person !== id) showPerson(id) })
+  } else { swap(); then() }
 }
 const go = h => { if (location.hash === '#' + h) route(); else location.hash = h }
 const openPerson = id => { endTour(false); go(view + '/' + id) }
@@ -663,7 +692,7 @@ const PAGES = {
       const e = ev[y] || []; $('#ye').innerHTML = e.length ? e.slice(0, 2).map(r => `<button data-p="${r.people[0]}"><b>${esc(r.title)}</b> ${esc(r.place)}</button>`).join('') : ''
       $('#yc').textContent = now.length ? `${now.length} of the family we can place in ${y}` : `Nobody we know of was alive in ${y} yet.`
       for (const [id, x] of have) if (!now.some(p => p.id === id)) { x.dataset.out = 1; calm.matches ? x.remove() : x.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.4)' }], { duration: 260, easing: 'ease-in' }).onfinish = () => x.remove() }
-      now.forEach(p => { let x = have.get(p.id); const age = y - p.b; if (!x) { x = document.createElement('button'); x.className = 'soul'; x.dataset.p = p.id; x.innerHTML = tile(p.id) + `<b>${esc(first(p))}</b><small></small>`; if (!calm.matches) x.animate([{ opacity: 0, transform: 'scale(.3) rotate(-14deg)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,1.5,.4,1)' }) } $('small', x).textContent = age ? age : 'born'; x.setAttribute('aria-label', `${p.name}, ${age ? 'aged about ' + age : 'born this year'}`); x._i = L.indexOf(p); if (!have.has(p.id)) { const nx = $$('.soul', box).find(o => o._i > x._i); box.insertBefore(x, nx || null) } }) }
+      now.forEach(p => { let x = have.get(p.id); const age = y - p.b - (y === p.d ? p.early : 0), born = y === p.b; if (!x) { x = document.createElement('button'); x.className = 'soul'; x.dataset.p = p.id; x.innerHTML = tile(p.id) + `<b>${esc(first(p))}</b><small></small>`; if (!calm.matches) x.animate([{ opacity: 0, transform: 'scale(.3) rotate(-14deg)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,1.5,.4,1)' }) } $('small', x).textContent = born ? 'born' : age || 'under 1'; x.setAttribute('aria-label', `${p.name}, ${born ? 'born this year' : age ? 'aged about ' + age : 'aged under one'}`); x._i = L.indexOf(p); if (!have.has(p.id)) { const nx = $$('.soul', box).find(o => o._i > x._i); box.insertBefore(x, nx || null) } }) }
     const stop = () => { clearInterval(play); play = 0; $('#yp').innerHTML = icon('play') + ' Play the years' }
     $('#yi').oninput = e => { stop(); set(e.target.value) }
     $$('[data-y]', el).forEach(b => b.onclick = () => { stop(); set(y + +b.dataset.y) })
@@ -713,11 +742,27 @@ async function enter(quick) {
   frame(); const show = () => { lock.remove(); document.body.classList.remove('locked'); app.hidden = false; route() }
   if (quick) { $('#loom').hidden = true; show() } else { lock.classList.add('go-away'); Loom.open(show) }
 }
+const notLoaded = err => err.message === 'load' || err instanceof TypeError   // the file didn't arrive, which says nothing about the password
 $('#gate').addEventListener('submit', async e => { e.preventDefault(); const b = $('#open'), m = $('#gatemsg'); b.disabled = true; b.textContent = 'Opening…'; m.textContent = ''
   try { const k = await makeKey($('#pass').value); D = await openVault(k); if ($('#keep').checked) store.set('key', k); $('#pass').value = ''; enter() }
-  catch (err) { m.textContent = err.message === 'load' || err instanceof TypeError ? 'The tree couldn’t be loaded. Check your connection and try again.' : 'That’s not the right password. It’s five words. Capitals, spaces and dashes don’t matter.'; b.disabled = false; b.textContent = 'Open'; if (!calm.matches) $('.field').animate([{ transform: 'none' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(7px)' }, { transform: 'none' }], 260); $('#pass').select() } })
+  catch (err) { m.textContent = notLoaded(err) ? 'The tree couldn’t be loaded. Check your connection, refresh the page and try again.' : 'That’s not the right password. It’s five words. Capitals, spaces and dashes don’t matter.'; b.disabled = false; b.textContent = 'Open'; if (!calm.matches) $('.field').animate([{ transform: 'none' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(7px)' }, { transform: 'none' }], 260); $('#pass').select() } })
 $('#peek').onclick = e => { const i = $('#pass'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; e.target.textContent = on ? 'Hide' : 'Show'; e.target.setAttribute('aria-pressed', on) }
-;(async () => { Loom.start(); fetchFile(0).catch(() => {}); const k = await store.get('key'); if (k) { $('#gate').style.visibility = 'hidden'; try { D = await openVault(k); return enter(true) } catch { await store.del('key'); $('#gate').style.visibility = '' } } if (matchMedia('(pointer:fine)').matches) $('#pass').focus() })()
+;(async () => {
+  Loom.start(); fetchFile(0).catch(() => {}); const k = await store.get('key'), again = 'threads-again'
+  if (k) {
+    $('#gate').style.visibility = 'hidden'
+    try { D = await openVault(k); sessionStorage.removeItem(again); return enter(true) }
+    catch (err) {
+      // Forget the password only if it no longer fits. A file that won't download means a weak signal, or a saved
+      // copy of this page from before an update, so load the page afresh once before saying anything
+      if (!notLoaded(err)) await store.del('key')
+      else if (!sessionStorage.getItem(again)) { sessionStorage.setItem(again, 1); return location.reload() }
+      else { sessionStorage.removeItem(again); $('#gatemsg').textContent = 'The tree couldn’t be loaded. Check your connection, then refresh the page. This device still remembers the password.' }
+      $('#gate').style.visibility = ''
+    }
+  }
+  if (matchMedia('(pointer:fine)').matches) $('#pass').focus()
+})()
 </script>
 </body>
 </html>
