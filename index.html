@@ -184,7 +184,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock.</noscript>
-<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["332b5517788d9b1a.bin","e05e615f89f8febf.bin","7bde42c6da25f723.bin","33d4cae438cecb5e.bin","61500a1a8a9129a3.bin","b036d5ff6ad78b2d.bin","cafe0e31a28750d0.bin","bd728a36162e3301.bin","8c7fcf2cbfbdefca.bin","f7a82c53c2b47dc2.bin","c76c6ada5d12038a.bin","e4566e84d4d37683.bin"]};</script>
+<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["21c455d8ae2e9e15.bin","b4cb8c91858bdb08.bin","c2986a3588ca9fcc.bin","fac7c60c5871871f.bin","b7fa24d7cf84d4a2.bin","5b9597d302f8c900.bin","6f9ca86f94425033.bin","fc4f8789d0def3ea.bin","03c6b6b233c9f94a.bin","d7dac6a5ae355d31.bin","542b9d697d473c27.bin","5be0a554799d7e51.bin"]};</script>
 <script>'use strict'
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -677,7 +677,7 @@ const PAGES = {
     loadPics(el); reveal(el)
   },
   solve(el) {
-    el.innerHTML = `<div class="wrap head"><h1>Still to solve</h1><p>The free indexes can’t answer these. A certificate from the General Register Office would, and so might someone’s memory.</p></div>
+    el.innerHTML = `<div class="wrap head"><h1>Still to solve</h1><p>Most of these need a certificate from the General Register Office. A few can be looked up free, and someone’s memory might answer the rest.</p></div>
       <section class="wrap"><div class="puz">${D.puzzles.map(z => `<article><h2>${esc(z.q)}</h2><p>${esc(z.a)}</p><p class="ref">${esc(z.get)}</p><button class="quiet" data-p="${z.who}">About ${esc(first(P[z.who]))}</button></article>`).join('')}</div>
       <p><a href="https://www.gro.gov.uk/gro/content/certificates/" target="_blank" rel="noopener noreferrer">Order certificates from the General Register Office</a></p></section>
       <section class="wrap"><h2>Put right</h2><p>Mistakes in the old tree, corrected from parish registers, censuses and the indexes of births, marriages and deaths.</p><div class="fixes">${D.corrections.map(c => `<button class="fix" data-p="${c.who}">${tile(c.who)}<span class="was"><s>${esc(c.was)}</s></span><b>${esc(c.now)}</b><span class="why">${esc(c.why)}</span></button>`).join('')}</div></section>`
