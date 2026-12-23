@@ -184,7 +184,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock.</noscript>
-<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["bd4229547e69d530.bin","645fba62da270c15.bin","88af837737e27a83.bin","a872807806facd98.bin","2854452645758136.bin","5480bc072a4d25c0.bin","76bde7655396a280.bin","fcbcbfe214127588.bin","8a805f979a1c4d60.bin","ef75b0a46a8b9e11.bin","4c8d7e5a069943eb.bin","fed932da0eda7c22.bin"]};</script>
+<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["1f7409fcae53e519.bin","44c4d483997ea7f7.bin","05068489d5c99ef6.bin","c1f47708bf6d2389.bin","df57de676f438319.bin","0d65d312195d6f54.bin","a4d00fa50652b2fc.bin","ed401d8d1458045d.bin","c7340ce7929f3dc1.bin","d5c8332f9e6f819a.bin","3885c5cfe2d42227.bin","0ccdcff01bc37aab.bin"]};</script>
 <script>'use strict'
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -594,7 +594,7 @@ function showPerson(id) {
     ${r.path.length > 1 ? `<section class="chain"><h3>How you’re connected</h3><ol>${r.path.map((x, i) => `<li class="${i ? linkSure(r.path[i - 1], x) : ''}" style="--c:${WOOLS[P[x].thread][0]};--i:${i}"><button data-p="${x}">${tile(x)}<span>${x === ME ? 'You' : esc(P[x].name)}</span></button></li>`).join('')}</ol>
       <p class="sure ${sure}"><b>${SURE[sure]}.</b> ${SURETEXT[sure]}</p>${r.path.length > 2 ? `<button class="go" data-tour="${id}">Follow this thread</button>` : ''}</section>` : ''}
     ${group('Parents', p.parents, q => stitch(q) === 'known' ? undefined : SURE[stitch(q)] + ' ' + (P[q].sex === 'm' ? 'father' : 'mother'))}
-    ${group(partners(id).length > 1 ? 'Partners' : 'Partner', partners(id).map(c => c.id), i => { const c = partners(id).find(c => c.id === i); return c.when ? `Married ${c.when}, ${c.where}${c.sure === 'known' ? '' : ' (' + c.sure + ')'}` : '' })}
+    ${group(partners(id).length > 1 ? 'Partners' : 'Partner', partners(id).map(c => c.id), i => { const c = partners(id).find(c => c.id === i); return c.when ? `Married ${c.when}, ${c.where}${c.sure === 'known' ? '' : ' (' + c.sure + ')'}` : c.sure === 'known' ? '' : (c.sure === 'likely' ? 'Likely' : 'Possible') + ' partner' })}
     ${group('Children', kids(id).map(k => k.id), i => life(P[i]))}
     ${group('Brothers and sisters', sibs, i => life(P[i]))}
     ${photos.length ? `<section><h3>Places in ${p.sex === 'm' ? 'his' : 'her'} story</h3><div class="strip">${photos.map(x => `<button data-photo="${x.id}"><img data-pic="${x.pic}" alt=""><span>${esc(x.title)}<small>${esc(x.date)}</small></span></button>`).join('')}</div></section>` : ''}
