@@ -34,7 +34,7 @@ em{font-style:normal;font-size:.8em;font-weight:600;color:var(--madder);white-sp
 /* Lock */
 #loom{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
 body.locked #loom{z-index:0}
-#lock{position:relative;z-index:1;min-height:100dvh;display:grid;align-items:center;padding:32px clamp(22px,8vw,120px);color:#fff;transition:opacity .35s,transform .5s}
+#lock{position:relative;z-index:1;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:32px clamp(22px,8vw,120px);color:#fff;transition:opacity .35s,transform .5s}
 #lock.go-away{opacity:0;transform:scale(.97);pointer-events:none}
 #gate,#whois{width:min(100%,400px);background:var(--night);border-radius:22px;padding:28px;box-shadow:0 0 0 1px #ffffff1c,0 24px 60px #0007}
 #lock h1{font-size:clamp(46px,9vw,72px);font-weight:750;margin-bottom:12px}
@@ -184,7 +184,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock.</noscript>
-<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["df04a4acf21fd69b.bin","36a9aca5e1768575.bin","44c2c0c5672eee41.bin","29d49228bb3df603.bin","39cc90313edc213c.bin","bd3012654b17fa93.bin","e1bf649702125938.bin","3531a19a89004a2e.bin","0279abf60b17afa9.bin","2ce887deba24485f.bin","d7ff5f04e32266f4.bin","d1109a51315c021e.bin"]};</script>
+<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["b49843d1e1bc5dff.bin","1c00b423a69a80b6.bin","4cbd13db6b86f612.bin","f3d0dbe048e0b9dc.bin","63866f84d265134a.bin","7e76c9782be4d5d0.bin","1e2c2d8fd2ac3368.bin","85159be42a11bf9d.bin","6e868cf2cf36adac.bin","7a33a0b10f8357c2.bin","a12b2c041a5729f3.bin","d0f98e2fe868bb4e.bin"]};</script>
 <script>'use strict'
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
