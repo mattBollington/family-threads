@@ -241,7 +241,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock.</noscript>
-<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["877fb3b3e7f090b1.bin","a50bee083e6f6f31.bin","2e470edbe55b361b.bin","af8f95d28d8fbdc0.bin","93ec96e5d9652464.bin","fc1c6e926fc3412a.bin","830f01f2b1a705c5.bin","ae60e2b0105c65cb.bin","075f53157f1a4205.bin","892f8093b1b40f72.bin","fbc17bda825067fb.bin","4209ff150964cdab.bin"]};</script>
+<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["6f34daeab602c43f.bin","6e73baa4f324f91d.bin","b0bd8054a48a3cd5.bin","58a2ae883db70daf.bin","750903bce6e10002.bin","f3dd886bfbeb5c10.bin","ca8b09e73079ff5f.bin","3c624b72a9996803.bin","647934009fa631df.bin","03b49e025fcb7e20.bin","05c6e3034359339e.bin","8e36f68f19d98e27.bin"]};</script>
 <script>'use strict'
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -1468,7 +1468,7 @@ function showPerson(id) {
   const photos = p.records.filter(x => x.pic), recs = p.records.filter(x => !x.pic)
   const stitch = q => ({ known: 'known', likely: 'likely', possible: 'possible' })[linkSure(id, q)]
   s.innerHTML = `<button class="x" data-act="close" aria-label="Close">${icon('close')}</button>
-    <div class="who" style="--c:${WOOLS[p.thread][0]};--b:${WOOLS[p.thread][1]}"><canvas width="288" height="288"></canvas><div><p class="rel">${esc(relText(id))}</p><h2>${esc(p.name)}</h2><p class="life">${esc(life(p))}${p.isNew ? ' <em>New to the tree</em>' : ''}${p.maybe ? ' <em class="mb">Possible match</em>' : ''}</p></div></div>
+    <div class="who" style="--c:${WOOLS[p.thread][0]};--b:${WOOLS[p.thread][1]}"><canvas width="288" height="288"></canvas><div><p class="rel">${esc(relText(id))}</p><h2>${esc(p.name)}</h2><p class="life">${esc(life(p))}${p.maybe ? ' <em class="mb">Possible match</em>' : ''}</p></div></div>
     <p class="story">${esc(p.story)}</p>
     ${p.maybe ? `<p class="mbnote"><b>This one isn’t proved.</b> ${esc(p.name)} is a name in an index or a parish register that fits the gap, often exactly, but something is still missing: a certificate, an age, a father’s name. Anything resting on ${p.sex === 'm' ? 'him' : 'her'} should be read with that in mind.</p>` : ''}
     ${p.birth || p.death || p.formerly || p.work ? `<dl>${p.birth ? `<div><dt>Born</dt><dd>${esc(p.birth.replace('c. ', 'about '))}</dd></div>` : ''}${p.death ? `<div><dt>Died</dt><dd>${esc(p.death)}</dd></div>` : ''}${p.work ? `<div><dt>Work</dt><dd>${esc(p.work)}</dd></div>` : ''}${p.formerly ? `<div><dt>Also known as</dt><dd>${esc(p.formerly)}</dd></div>` : ''}</dl>` : ''}
@@ -1481,7 +1481,7 @@ function showPerson(id) {
     ${group('Children', kids(id).map(k => k.id), i => life(P[i]))}
     ${group('Brothers and sisters', sibs, i => life(P[i]))}
     ${photos.length ? `<section><h3>Places in ${p.sex === 'm' ? 'his' : 'her'} story</h3><div class="strip">${photos.map(x => `<button data-photo="${x.id}"><img data-pic="${x.pic}" alt=""><span>${esc(x.title)}<small>${esc(x.date)}</small></span></button>`).join('')}</div></section>` : ''}
-    ${recs.length ? `<section class="recs"><h3>Records</h3>${recs.map(x => `<details><summary><time>${esc(x.date || 'Undated')}</time><span>${esc(x.title)}${x.isNew ? ' <em>New</em>' : ''}</span></summary><p>${esc(x.detail)}</p><p class="ref">${[x.place, x.ref].filter(Boolean).map(esc).join(' · ')}</p>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${/freebmd/.test(x.url) ? 'Look it up on FreeBMD' : 'See the source'}</a>` : ''}</details>`).join('')}</section>` : ''}
+    ${recs.length ? `<section class="recs"><h3>Records</h3>${recs.map(x => `<details><summary><time>${esc(x.date || 'Undated')}</time><span>${esc(x.title)}</span></summary><p>${esc(x.detail)}</p><p class="ref">${[x.place, x.ref].filter(Boolean).map(esc).join(' · ')}</p>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${/freebmd/.test(x.url) ? 'Look it up on FreeBMD' : 'See the source'}</a>` : ''}</details>`).join('')}</section>` : ''}
     <section class="tell"><h3>Know something about ${given(p)}?</h3><p>A story, a photo, a date or a mistake. It all helps.</p><button class="quiet" data-tell="${id}">${ME === D.viewers[1].id ? 'Copy a note' : 'Send ' + esc(D.keeper) + ' a note'}</button></section>`
   s.inert = false; document.body.classList.add('sheet'); s.scrollTop = 0
   loadPics(s)
@@ -1609,7 +1609,7 @@ const PAGES = {
     const oldest = D.people.reduce((a, b) => b.b && b.b < a.b ? b : a, { b: 9999 }), me = D.viewers.find(v => v.id === ME)
     // the longest line of parents, so the tour ends on an ancestor and not on an ancestor’s sister
     const climb = id => P[id].parents.map(climb).reduce((a, b) => b.n + 1 > a.n ? { id: b.id, n: b.n + 1 } : a, { id, n: 0 }), top = climb(D.root).id
-    const close = [...D.people].filter(p => p.id !== ME && !p.isNew).map(p => [p.id, rel(p.id).path.length]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0])
+    const close = [...D.people].filter(p => p.id !== ME).map(p => [p.id, rel(p.id).path.length]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0])
     el.innerHTML = `<section class="hero"><canvas aria-hidden="true"></canvas><div class="in"><p class="hello">Hello, ${esc(me.name)}</p><h1>${D.people.length} people,<br>${inWords(D.threads.length)} threads,<br>back to ${oldest.b}.</h1>
       <p>${D.only ? 'This is just your side of the family. ' : ''}Everyone in the family has a woven square. Each one is made from the squares of the two parents, so you can see the colours pass down until they all meet in ${esc(D.viewers[2].name)} and ${esc(D.viewers[1].name)}.</p>
       <div class="acts"><button class="go" data-tour="${top}">Follow the longest thread</button><button class="ghost" data-go="tree">Open the whole tree</button></div></div></section>
@@ -1690,7 +1690,7 @@ const PAGES = {
     document.body.classList.add('dark'); mapBar(); Where().mount(el, from); leave = () => { Where().stop(); document.body.classList.remove('dark') }
   },
   solve(el) {
-    el.innerHTML = `<div class="wrap head"><h1>Still to solve</h1><p>Most of these need a certificate from the General Register Office. A few can be looked up free, and someone’s memory might answer the rest.</p></div>
+    el.innerHTML = `<div class="wrap head"><h1>Still to solve</h1><p>Most of these can be looked up free. A few need a certificate from the General Register Office, and someone’s memory might answer the rest.</p></div>
       <section class="wrap"><div class="puz">${D.puzzles.map(z => `<article><h2>${esc(z.q)}</h2><p>${esc(z.a)}</p><p class="ref">${esc(z.get)}</p><button class="quiet" data-p="${z.who}">About ${esc(first(P[z.who]))}</button></article>`).join('')}</div>
       <p><a href="https://www.gro.gov.uk/gro/content/certificates/" target="_blank" rel="noopener noreferrer">Order certificates from the General Register Office</a></p></section>
       <section class="wrap"><h2>Put right</h2><p>Mistakes in the old tree, corrected from parish registers, censuses and the indexes of births, marriages and deaths.</p><div class="fixes">${D.corrections.map(c => `<button class="fix" data-p="${c.who}">${tile(c.who)}<span class="was"><s>${esc(c.was)}</s></span><b>${esc(c.now)}</b><span class="why">${esc(c.why)}</span></button>`).join('')}</div></section>`
