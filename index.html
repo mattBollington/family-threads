@@ -241,7 +241,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock.</noscript>
-<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["a7add1d4491b165a.bin","1d6f45ba2ce03516.bin","8e7736f014be13db.bin","2af64f8efdda6b41.bin","9bc2b9f54e7e10ff.bin","651e2b4edf683c3b.bin","632db8e7dc35bdc8.bin","c11f96bbbc2ab130.bin","f04ecfbdfbb22e60.bin","b470a7f4ea09d583.bin","cfc91170771f9c16.bin","57dbeca8fcfa3782.bin"]};</script>
+<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["4903c36bb89753f9.bin","789b0877ab4fdff7.bin","a63d64a8d0694c7c.bin","e99bcacddbceb56d.bin","0a2fd5ef212f2d3d.bin","0aaa8a2ceb1687fb.bin","34acbe46c6d5699d.bin","6f83a22a1bb9525e.bin","3c4e1e9c4fec94b5.bin","1a27821daa321015.bin","1a6ae8f225eb5bb7.bin","86f7da22ed59f2f4.bin"]};</script>
 <script>'use strict'
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -1477,7 +1477,7 @@ function showPerson(id) {
       <p class="sure ${sure}"><b>${SURE[sure]}.</b> ${SURETEXT[sure]}</p>${r.path.length > 2 ? `<button class="go" data-tour="${id}">Follow this thread</button>` : ''}</section>` : ''}
     ${homes.length ? `<section><h3>${homes.some(v => v[3] === 'h') ? 'Where ' + given(p) + ' lived' : 'Where ' + given(p) + ' was recorded'}</h3><ol class="homes" style="--c:${WOOLS[p.thread][0]}">${homes.map(v => { const s = D.map.spots.find(x => x.id === v[0]); return `<li><button data-spot="${s.id}"><b>${esc(s.n)}</b><small>${esc(s.c)}</small><time>${esc(Atlas.span(v))}</time></button></li>` }).join('')}</ol>${view === 'map' ? '' : `<button class="quiet" data-map="${id}">${icon('map')} See it on the map</button>`}</section>` : ''}
     ${group('Parents', p.parents, q => stitch(q) === 'known' ? undefined : SURE[stitch(q)] + ' ' + (P[q].sex === 'm' ? 'father' : 'mother'))}
-    ${group(partners(id).length > 1 ? 'Partners' : 'Partner', partners(id).map(c => c.id), i => { const c = partners(id).find(c => c.id === i); return c.when ? `Married ${c.when}, ${c.where}${c.sure === 'known' ? '' : ' (' + c.sure + ')'}` : c.sure === 'known' ? '' : (c.sure === 'likely' ? 'Likely' : 'Possible') + ' partner' })}
+    ${group(partners(id).length > 1 ? 'Partners' : 'Partner', partners(id).map(c => c.id), i => { const c = partners(id).find(c => c.id === i); return c.when ? `Married ${[c.when, c.where].filter(Boolean).join(', ')}${c.sure === 'known' ? '' : ' (' + c.sure + ')'}` : c.sure === 'known' ? '' : (c.sure === 'likely' ? 'Likely' : 'Possible') + ' partner' })}
     ${group('Children', kids(id).map(k => k.id), i => life(P[i]))}
     ${group('Brothers and sisters', sibs, i => life(P[i]))}
     ${photos.length ? `<section><h3>Places in ${p.sex === 'm' ? 'his' : 'her'} story</h3><div class="strip">${photos.map(x => `<button data-photo="${x.id}"><img data-pic="${x.pic}" alt=""><span>${esc(x.title)}<small>${esc(x.date)}</small></span></button>`).join('')}</div></section>` : ''}
