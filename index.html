@@ -202,7 +202,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock.</noscript>
-<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["7039df42ee3c4991.bin","3793cfc051d7e11c.bin","09f0ac6e98479e09.bin","bec4ca68b52a23d5.bin","f2bdef8bb6c5282d.bin","631f03460cd38af7.bin","753539255b5b81ed.bin","0ff0e3344b2a3541.bin","f890153868e4453f.bin","0b0065dfe3507d2f.bin","2511344268180d43.bin","f7ce02e20d27886e.bin"]};</script>
+<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["f501893d3014622b.bin","392b976bc256234c.bin","5848355f23968c0b.bin","c1aeb84811c9542a.bin","25b60e6c19b23bf6.bin","8be76bd68da548b3.bin","feeff1624721f315.bin","b98d737232f17f8d.bin","39118603c59e2ee8.bin","f5b380ebc409d84b.bin","d178db450866e584.bin","8b93862f1c78a7b0.bin"]};</script>
 <script>'use strict'
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -792,7 +792,7 @@ const Tree3 = (() => {
     trip = line && { t0: performance.now(), ms: clamp(900 + line.steps * 520, 1700, 5600) }; if (line) { aside(trip.ms); lens.fly({ x: q.x, y: q.z, k }, trip.ms, 0, line.way) } else lens.fly({ x: q.x, y: q.z, k }, ms, 1) }
   // How the tree opens on a phone: the few people closest to you. The shorter the screen, the further forward it looks, so that the
   // names of the front row stay clear of the key
-  const open = ids => { const v = ids.map(i => by[i]), xs = v.map(q => q.x), zs = v.map(q => q.z); lens.fly({ x: (Math.min(...xs) + Math.max(...xs)) / 2, y: mix(Math.min(...zs), Math.max(...zs), clamp(.34 + (812 - h) * .0021, .3, .8)), k: .61 }, 1800) }
+  const open = ids => { const v = ids.map(i => by[i]), xs = v.map(q => q.x), zs = v.map(q => q.z); lens.fly({ x: (Math.min(...xs) + Math.max(...xs)) / 2, y: mix(Math.min(...zs), Math.max(...zs), clamp(.34 + (812 - h) * .0029, .3, 1.1)), k: .61 }, 1800) }
   // On a phone the words cover most of the picture, so they dip out of the way while the camera is on the move
   const aside = ms => { clearTimeout(dip); if (innerWidth > 860) return; document.body.classList.add('riding'); dip = setTimeout(() => document.body.classList.remove('riding'), ms - 380) }
   // From someone to their ancestor, or back again, the camera follows the thread itself
