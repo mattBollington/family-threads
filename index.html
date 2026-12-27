@@ -241,7 +241,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock.</noscript>
-<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["6f34daeab602c43f.bin","6e73baa4f324f91d.bin","b0bd8054a48a3cd5.bin","58a2ae883db70daf.bin","750903bce6e10002.bin","f3dd886bfbeb5c10.bin","ca8b09e73079ff5f.bin","3c624b72a9996803.bin","647934009fa631df.bin","03b49e025fcb7e20.bin","05c6e3034359339e.bin","8e36f68f19d98e27.bin"]};</script>
+<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["d927a5082384f121.bin","3be9449f2e6fb70e.bin","436a63c2d298c5a3.bin","9e34a2ba4a99bff0.bin","e839768eac60df5b.bin","936c2d0f4a7ef35b.bin","45f7a44111f58cb5.bin","7b4c6cba3d6953c1.bin","80e8a61387e841ee.bin","54bb07ffd94fff98.bin","dd501f8f74eb048c.bin","bb9528de082b1c5a.bin"]};</script>
 <script>'use strict'
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -363,7 +363,7 @@ function setup() {
     p.b = yr(p.birth); p.d = yr(p.death)
     p.records = D.records.filter(r => r.people.includes(p.id)).sort((a, b) => (yr(a.date) || 9999) - (yr(b.date) || 9999))
     p.early = early(p)
-    const seen = p.records.filter(r => !/photo|map/i.test(r.type)).map(r => yr(r.date)).filter(Boolean)
+    const seen = [yr(p.lived), ...p.records.filter(r => !/photo|map/i.test(r.type)).map(r => yr(r.date))].filter(Boolean)
     p.last = /^before/i.test(p.death) ? Math.max(p.b, ...seen.filter(y => y < p.d)) : p.d || (p.gone ? Math.max(p.b, ...seen) : NOW)
   }
 }
