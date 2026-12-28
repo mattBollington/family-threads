@@ -121,7 +121,10 @@ footer.wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;a
 @keyframes drop{from{transform:scaleY(0)}}
 .sure{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:17px}
 .strip{display:flex;gap:12px;overflow-x:auto;margin:0 -26px;padding:0 26px 8px;scroll-snap-type:x proximity}.strip button{flex:0 0 240px;scroll-snap-align:center}.strip img{width:240px;height:160px;object-fit:cover;border-radius:12px;background:#d6dbe9}.strip span{display:block;margin-top:8px;font-weight:600;line-height:1.3}.strip small{display:block;font-weight:400;color:var(--soft)}
-img[alt]{transition:opacity .6s}.strip img:not(.in){opacity:0}
+img[alt]{transition:opacity .6s}.strip img:not(.in),.prints img:not(.in){opacity:0}
+/* Family photographs. Each one grows in step with its shape (--r), so a row of them always comes out the same height */
+.prints{--h:200px;--most:520px;display:flex;flex-wrap:wrap;gap:12px}.prints button{display:flex;flex-direction:column;flex:var(--r) 1 calc(var(--r)*var(--h));max-width:calc(var(--r)*var(--most) + 16px);padding:8px 8px 12px;border-radius:14px;background:#fff;text-align:left;transition:transform .4s var(--out),box-shadow .3s}.prints button:hover{transform:translateY(-3px);box-shadow:0 14px 34px #1a1d3a24}.prints img{display:block;width:100%;aspect-ratio:var(--r);border-radius:8px;background:#d6dbe9}.prints span{display:block;padding:10px 6px 0;font-weight:600;line-height:1.3}
+.prints p{flex:1 1 150px;display:grid;align-content:center;padding:18px 20px;border:2px dashed #b9c1d6;border-radius:14px;color:var(--soft)}.wrap .prints{--most:380px;gap:16px}@media(min-width:861px){.wrap .prints{--h:320px}}
 .recs details{border-top:1px solid var(--line)}.recs details:last-child{border-bottom:1px solid var(--line)}.recs summary{display:grid;grid-template-columns:1fr;gap:2px;padding:12px 30px 12px 0;cursor:pointer;list-style:none;position:relative;font-weight:600;line-height:1.35}.recs summary::-webkit-details-marker{display:none}.recs summary::after{content:"";position:absolute;right:6px;top:22px;width:9px;height:9px;border:solid var(--soft);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .3s}.recs [open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}.recs time{font-weight:400;color:var(--soft);font-size:16px}.recs details p{margin-bottom:8px}.ref{font-size:16px;color:var(--soft);overflow-wrap:anywhere}.recs a{display:inline-block;margin-bottom:16px}
 .tell p{margin-bottom:14px;color:var(--soft)}
 @media(max-width:860px){#sheet{left:0;width:auto;top:auto;height:58dvh;border-radius:24px 24px 0 0;transform:translateY(105%);padding:0 20px calc(110px + env(safe-area-inset-bottom));z-index:18}body:not(.dark) #sheet{height:86dvh}.who{margin:0 -20px 20px;padding:18px 20px;grid-template-columns:auto 1fr;align-items:center;gap:16px}.who canvas{width:92px;height:92px}.who h2{font-size:27px}.who .rel,.who h2{padding-right:52px}.strip{margin:0 -20px;padding:0 20px 8px}.who em{margin-left:0;white-space:nowrap}}
@@ -202,7 +205,7 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--page);margin:auto;ma
 dialog[open]{animation:up .5s var(--out)}
 .finder{width:min(760px,100% - 24px);height:min(760px,100dvh - 48px);border-radius:22px;padding:24px;overflow:auto}.finder input::-webkit-search-cancel-button{display:none}.finder label{font:700 26px var(--head);display:block;margin-bottom:12px}.finder .field{box-shadow:0 0 0 2px var(--ink)}.finder .field:focus-within{box-shadow:0 0 0 3px #ff9d2e}
 .threads{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.threads button{padding:7px 13px;border-radius:9px;border:2px solid var(--c);color:var(--c);background:#fff;font-weight:600;font-size:16px}.threads [aria-pressed=true]{background:var(--c);color:#fff}.finder .n{margin-bottom:12px;color:var(--soft)}
-.photo{width:min(1000px,100% - 24px);max-height:94dvh;border-radius:22px;overflow:auto}.photo img{width:100%;max-height:66dvh;object-fit:contain;background:var(--night);display:block;min-height:200px}.photo>div{padding:22px 24px 26px;display:grid;gap:8px}.photo form{position:absolute;right:14px;top:14px}.photo form button{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.photo{width:min(1000px,100% - 24px);max-height:94dvh;border-radius:22px;overflow:auto}.photo>img{width:100%;max-height:66dvh;object-fit:contain;background:var(--night);display:block;min-height:200px}.photo>div{padding:22px 24px 26px;display:grid;gap:8px}.photo .chips{margin:10px 0 6px}.photo form{position:absolute;right:14px;top:14px}.photo form button{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center}
 #toast{position:fixed;z-index:60;left:50%;bottom:110px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px;width:max-content;max-width:calc(100% - 32px);pointer-events:none;transition:.4s var(--out)}#toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* Changing page: the next page is woven in, one warp thread at a time */
@@ -241,7 +244,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock.</noscript>
-<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["e49304ebbdefdc02.bin","9b51cf2cbde1ac59.bin","ec1945b8d6902e16.bin","34e3d1c702b58944.bin","8a6b7d330454ceb6.bin","0f3ac401e9af404b.bin","97d6fd3b0e6966cc.bin","5066b70b84e607fe.bin","de60d1470ea7f0d1.bin","28e2a30e96e3ee16.bin","bd305573d0c14ab3.bin","0c6f871c404e870e.bin"]};</script>
+<script>const VAULT={"salt":"nnm1BwuCxfiImow7IN8ESg==","rounds":1000000,"files":["a7184e6426bd4a0a.bin","165d6cfa4777dd1c.bin","ead949ef02b126be.bin","c3a3bd004cbcebac.bin","3b2f701c0005519e.bin","f7c8b50c83fa8793.bin","2cc2e5f072de6d96.bin","4381988762416c9d.bin","75fa1ddd9a932002.bin","de50749895efbd1e.bin","c9687640ec804cb4.bin","1ef5dae5f271fa54.bin","420b93b952956847.bin","7dddcf4d8a0bd2ba.bin","2517d3fd9314b662.bin"]};</script>
 <script>'use strict'
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -1380,6 +1383,9 @@ const ICON = {
   search: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="m9 5 7 7-7 7"/>', play: '<path d="M8 5v14l11-7z" fill="currentColor"/>', list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6v.1M4.5 12v.1M4.5 18v.1" stroke-width="2.4"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', all: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', note: '<path d="m4 20 1-4.5L15.5 5a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19z"/>', me: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
 }
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`
+// The family’s own photographs, as opposed to pictures of places. Everyone gets the same height in a row, and nothing is cropped
+const ours = x => x.pic && x.status === 'family'
+const prints = (v, end = '') => `<div class="prints">${v.map(x => `<button data-photo="${x.id}" style="--r:${x.shape}"><img data-pic="${x.pic}" alt=""><span>${esc(x.title)}</span></button>`).join('')}${end}</div>`
 const chip = (id, sub) => { const p = P[id]; return `<button class="chip${p.maybe ? ' maybe' : ''}" data-p="${id}" style="--c:${WOOLS[p.thread][0]}">${tile(id)}<span><b>${esc(p.name)}</b>${p.maybe ? '<i class="mb">Possible match</i>' : ''}<small>${esc(sub ?? relText(id))}</small></span></button>` }
 let view = '', leave = null, person = null, place = null   // the sheet shows a person or a place
 let yearAt = 1911, half = 'tales', story = null              // where the years page was left, which half of the stories page is open, and the story being pointed at
@@ -1465,12 +1471,13 @@ function showPerson(id) {
   const homes = D.map.homes[id] || [], tales = D.stories.filter(s => s.who.includes(id))
   const group = (t, ids, sub) => ids.length ? `<section><h3>${t}</h3><div class="chips">${ids.map(i => chip(i, sub && sub(i))).join('')}</div></section>` : ''
   const sibs = [...new Set(p.parents.flatMap(q => kids(q).map(k => k.id)))].filter(x => x !== id)
-  const photos = p.records.filter(x => x.pic), recs = p.records.filter(x => !x.pic)
+  const album = p.records.filter(ours), photos = p.records.filter(x => x.pic && !ours(x)), recs = p.records.filter(x => !x.pic)
   const stitch = q => ({ known: 'known', likely: 'likely', possible: 'possible' })[linkSure(id, q)]
   s.innerHTML = `<button class="x" data-act="close" aria-label="Close">${icon('close')}</button>
     <div class="who" style="--c:${WOOLS[p.thread][0]};--b:${WOOLS[p.thread][1]}"><canvas width="288" height="288"></canvas><div><p class="rel">${esc(relText(id))}</p><h2>${esc(p.name)}</h2><p class="life">${esc(life(p))}${p.maybe ? ' <em class="mb">Possible match</em>' : ''}</p></div></div>
     <p class="story">${esc(p.story)}</p>
     ${p.maybe ? `<p class="mbnote"><b>This one isn’t proved.</b> ${esc(p.name)} is a name in an index or a parish register that fits the gap, often exactly, but something is still missing: a certificate, an age, a father’s name. Anything resting on ${p.sex === 'm' ? 'him' : 'her'} should be read with that in mind.</p>` : ''}
+    ${album.length ? `<section class="album"><h3>${album.length > 1 ? 'Photos' : 'A photo'} of ${given(p)}</h3>${prints(album)}</section>` : ''}
     ${p.birth || p.death || p.formerly || p.work ? `<dl>${p.birth ? `<div><dt>Born</dt><dd>${esc(p.birth.replace('c. ', 'about '))}</dd></div>` : ''}${p.death ? `<div><dt>Died</dt><dd>${esc(p.death)}</dd></div>` : ''}${p.work ? `<div><dt>Work</dt><dd>${esc(p.work)}</dd></div>` : ''}${p.formerly ? `<div><dt>Also known as</dt><dd>${esc(p.formerly)}</dd></div>` : ''}</dl>` : ''}
     ${tales.length ? `<section><h3>${tales.length > 1 ? 'Stories' : 'A story'} about ${given(p)}</h3><div class="leads">${tales.map(lead).join('')}</div></section>` : ''}
     ${r.path.length > 1 ? `<section class="chain"><h3>How you’re connected</h3><ol>${r.path.map((x, i) => `<li class="${i ? linkSure(r.path[i - 1], x) : ''}" style="--c:${WOOLS[P[x].thread][0]};--i:${i}"><button data-p="${x}">${tile(x)}<span>${x === ME ? 'You' : esc(P[x].name)}</span></button></li>`).join('')}</ol>
@@ -1597,7 +1604,7 @@ function search(filter = '', trade = null) {   // a trade shows only the people 
   run(); d.showModal()
 }
 function photo(id) { const r = ALL.records.find(x => x.id === id), d = $('#dlg'); d.className = 'photo'
-  d.innerHTML = `<form method="dialog"><button aria-label="Close">${icon('close')}</button></form><img alt="${esc(r.title)}"><div><h2>${esc(r.title)}</h2><p>${esc(r.detail)}</p><p class="ref">${esc([r.date, r.place, r.ref].filter(Boolean).join(' · '))} <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Original photograph</a></p></div>`
+  d.innerHTML = `<form method="dialog"><button aria-label="Close">${icon('close')}</button></form><img alt="${esc(r.title)}"><div><h2>${esc(r.title)}</h2><p>${esc(r.detail)}</p>${ours(r) ? `<div class="chips">${r.people.filter(i => P[i]).map(i => chip(i)).join('')}</div>` : ''}<p class="ref">${esc([r.date, r.place, r.ref].filter(Boolean).join(' · '))}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Original photograph</a>` : ''}</p></div>`
   picture(r.pic).then(u => { $('img', d).src = u }); d.showModal() }
 const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3200) }
 async function tell(id) { const text = `About ${P[id].name}${life(P[id]) ? ' (' + life(P[id]) + ')' : ''}: `
@@ -1609,15 +1616,18 @@ const PAGES = {
     const oldest = D.people.reduce((a, b) => b.b && b.b < a.b ? b : a, { b: 9999 }), me = D.viewers.find(v => v.id === ME)
     // the longest line of parents, so the tour ends on an ancestor and not on an ancestor’s sister
     const climb = id => P[id].parents.map(climb).reduce((a, b) => b.n + 1 > a.n ? { id: b.id, n: b.n + 1 } : a, { id, n: 0 }), top = climb(D.root).id
+    const album = D.records.filter(ours)
     const close = [...D.people].filter(p => p.id !== ME).map(p => [p.id, rel(p.id).path.length]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(x => x[0])
     el.innerHTML = `<section class="hero"><canvas aria-hidden="true"></canvas><div class="in"><p class="hello">Hello, ${esc(me.name)}</p><h1>${D.people.length} people,<br>${inWords(D.threads.length)} threads,<br>back to ${oldest.b}.</h1>
       <p>${D.only ? 'This is just your side of the family. ' : ''}Everyone in the family has a woven square. Each one is made from the squares of the two parents, so you can see the colours pass down until they all meet in ${esc(D.viewers[2].name)} and ${esc(D.viewers[1].name)}.</p>
       <div class="acts"><button class="go" data-tour="${top}">Follow the longest thread</button><button class="ghost" data-go="tree">Open the whole tree</button></div></div></section>
       <section class="wrap"><h2>Closest to you</h2><div class="chips near">${close.map(i => chip(i)).join('')}</div></section>
+      ${album.length ? `<section class="wrap"><h2>Family photos</h2>${prints(album, ME === D.viewers[1].id ? '' : `<p>Found another one? Send it to ${esc(D.keeper)} and say who’s in it.</p>`)}</section>` : ''}
       <section class="wrap"><h2>A few of their stories</h2><div class="tales">${few().map(teaser).join('')}</div><div class="acts"><button class="go" data-go="stories">Read all ${D.stories.length} stories</button><button class="quiet" data-go="stories/jobs">See what they did for a living</button></div></section>
       <section class="wrap"><h2>The ${inWords(D.threads.length)} threads</h2><div class="lines">${D.threads.map((t, i) => `<button class="line" data-thread="${t.id}" style="--c:${WOOLS[t.id][0]};--i:${i}">${tile(t.from)}<span class="t"><b>${esc(t.name)}</b><small>${esc(t.place)}</small></span><span class="d">${esc(t.line)}</span><span class="n">${t.people.length}<small>people</small></span></button>`).join('')}</div></section>
       <section class="wrap duo">${window.WebGL2RenderingContext ? `<button class="card three" data-act="space"><b>See it all in 3D</b><span>Everyone is a cube. Fly back through the years along the threads, or zoom down to the hills and villages on the map.</span><span class="cube" aria-hidden="true">${tile(ME).repeat(5)}</span></button>` : ''}<button class="card gold" data-go="map"><b>See where they lived</b><span>A map of every town and village${D.only ? '' : ', on either side of the family,'} and who moved where.</span></button><button class="card" data-go="years"><b>Pick a year</b><span>See who was alive, how old they were and what was happening in the family.</span></button><button class="card alt" data-go="solve"><b>Help solve a mystery</b><span>${D.puzzles.length} questions the records can’t answer yet. Someone in the family might know.</span></button></section>
       <footer class="wrap"><p>Looking as ${D.viewers.map(v => `<button data-me="${v.id}" aria-pressed="${v.id === ME}">${esc(v.name)}</button>`).join('')}</p><button class="quiet" data-act="lock">Lock this page</button></footer>`
+    loadPics(el)
     const c = $('.hero canvas', el); let raf, on = true, t0 = performance.now(); const g = c.getContext('2d')
     const draw = now => { const b = c.getBoundingClientRect(), r = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(b.width * r)) { c.width = Math.round(b.width * r); c.height = Math.round(b.height * r) } g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, b.width, b.height); const w = b.width, h = b.height, t = calm.matches ? 4000 : now - t0, wide = w > 860
       // the threads meet and are woven together into two squares, the brothers
